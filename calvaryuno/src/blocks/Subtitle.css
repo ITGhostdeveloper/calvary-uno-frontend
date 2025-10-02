@@ -1,0 +1,16 @@
+.section-subtitle {
+  max-width: 672px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px auto;
+}
+
+.section-subtitle__text {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  font-family: "Ubuntu-light", sans-serif;
+  text-align: center;
+}

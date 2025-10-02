@@ -1,0 +1,32 @@
+.more_info__btn {
+  position: relative;
+  display: inline-block;
+  padding: 10px 5px;
+  color: rgb(62, 60, 60);
+  border: none;
+  background-color: transparent;
+  font-size: 0.9rem;
+  font-family: "Ubuntu-bold", sans-serif;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  text-align: center;
+}
+
+.more_info__btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #f26419;
+  transition: width 0.3s ease;
+}
+
+.more_info__btn:hover {
+  color: #f26419;
+}
+
+.more_info__btn:hover::after {
+  width: 100%;
+}

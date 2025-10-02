@@ -1,0 +1,42 @@
+.events {
+  position: relative;
+  max-width: 100%;
+  height: 700px;
+  overflow: hidden;
+  margin: 50px 10px auto;
+}
+
+.events-overlay {
+  position: relative; 
+  z-index: 2; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  color: #fff;
+  
+}
+
+.events-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  opacity: 0.6;
+  display: block;
+  pointer-events: none;
+  margin-top: 25px;
+}
+
+.event-cards {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}

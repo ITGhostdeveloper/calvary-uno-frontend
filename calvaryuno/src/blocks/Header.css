@@ -1,0 +1,96 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  background-color: #f6f5f5;
+}
+
+.header_container {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.header_container:hover {
+  transform: scale(1.07);
+}
+
+.header_logo {
+  max-width: 30px;
+  height: auto;
+  margin-right: 5px;
+}
+
+.header_text {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 0 auto 0 0;
+  font-weight: 500;
+  font-family: "Ubuntu-bold", sans-serif;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.header_nav .header_nav_list {
+  list-style: none;
+  max-width: 700px;
+  width: 100%;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 5px;
+}
+
+.header_nav_list li a {
+  position: relative;
+  text-decoration: none;
+  list-style: none;
+  color: #333;
+  font-weight: 500;
+  font-family: "Ubuntu-bold", sans-serif;
+  padding: 10px;
+  display: inline-block;
+  transition: color 0.3s ease;
+}
+
+.header_nav_list li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 5px; 
+  height: 2px;
+  width: 0%;
+  background-color: #f26419;
+  transition: width 0.3s ease;
+}
+
+.header_nav_list li a:hover {
+  color: #f26419;
+}
+
+.header_nav_list li a:hover::after {
+  width: 100%;
+}
+
+.header_button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #f87c3a;
+  color: #333;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Ubuntu-light", sans-serif;
+}
+
+.header_button:hover {
+  background-color: #ffa726;
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}

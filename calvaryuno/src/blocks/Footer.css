@@ -1,0 +1,172 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem;
+  background-color: #1a202cff;
+  width: 100%;
+  
+}
+
+.footer_content {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1800px;
+  padding-bottom: 20px;
+}
+
+.footer_content__logo {
+  display: flex;
+  margin: 10px auto 0 65px;
+  align-items: center;
+}
+
+.footer_content__logo-title {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #f6f5f5;
+  margin: 20px auto 20px 5px;
+  font-family: "Ubuntu", sans-serif;
+}
+
+.footer_content__logo img {
+  max-width: 40px;
+  height: auto;
+}
+
+.footer_content__links {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 4.0625rem;
+  gap: 3rem;
+  flex: 1;
+}
+
+.footer_content__section {
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.footer_content__section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-family: "Ubuntu", sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.footer_content__links-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 12px;
+}
+
+.footer_content__links-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.footer_content__links-item a {
+  position: relative;
+  color: #d4d4d4;
+  text-decoration: none;
+  font-family: "Archivo", sans-serif;
+  font-size: 0.95rem;
+  padding: 4px 0;
+  transition: color 0.3s ease;
+}
+
+.footer_content__links-item a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: #f26419;
+  transition: width 0.3s ease;
+}
+
+.footer_content__links-item a:hover {
+  color: #f26419;
+}
+
+.footer_content__links-item a:hover::after {
+  width: 100%;
+}
+
+.footer_content__icon-facebook {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1877f2;
+  font-size: 1.4rem;
+  margin-right: 5px;
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.footer_content__icon-spotify {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1db954;
+  font-size: 1.4rem;
+  margin-right: 5px;
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.footer_content__icon-instagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e1306c;
+  font-size: 1.4rem;
+  margin-right: 5px;
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.footer_content__icon-youtube {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff0000;
+  font-size: 1.4rem;
+  margin-right: 5px;
+  padding-bottom: 3px;
+  transition: color 0.3s ease;
+}
+
+.footer_content__bottom {
+  padding: 10px 65px;
+  display: flex;
+  justify-content: center;
+}
+
+.footer_content__bottom-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1800px;
+  width: 100%;
+  border-top: 1px solid #3e4858;
+  padding-top: 15px;
+  gap: 20px;
+}
+
+.footer_content__copyright,
+.footer_content__credits {
+  display: flex;
+  color: #d4d4d4;
+  font-family: "Archivo-regular", sans-serif;
+  font-size: 0.9rem;
+  text-align: center;
+}

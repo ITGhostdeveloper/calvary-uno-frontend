@@ -1,0 +1,21 @@
+.about_us_content{
+  margin-top: 25px;
+  padding-top:15px;
+}
+
+.about_us_text {
+  display: flex;           /* Hace que los hijos estén en fila */
+  align-items: flex-start; /* Alinea verticalmente al inicio */
+  gap: 20px;               /* Espacio entre imagen y texto */
+  flex-wrap: wrap; 
+  margin: 50px auto 80px;
+        
+}
+
+.about_us_text img {
+  width: 50%;              /* Ocupa la mitad del contenedor */
+  max-width: 370px;        /* Tamaño máximo */
+  height: auto;            /* Mantiene proporción */
+  border-radius: 12px; 
+  margin-left: auto ;    /* Opcional: esquinas redondeadas */
+}

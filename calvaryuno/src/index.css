@@ -1,0 +1,20 @@
+@import url("../vendor/normalize.css");
+@import url("./blocks/Header.css");
+@import url("./blocks/Main.css");
+@import url("./blocks/Button.css");
+@import url("./blocks/SubTitle.css");
+@import url("./blocks/Title.css");
+@import url("./blocks/SectionTitle.css");
+@import url("./blocks/ServicesCard.css");
+@import url("./blocks/Events.css");
+@import url("./blocks/Footer.css");
+@import url("./blocks/NavLink.css");
+@import url("./blocks/Register.css");
+@import url("./blocks/Login.css");
+@import url("./blocks/Preloader.css");
+@import url("./blocks/Bible.css");
+@import url("./blocks/Popup.css");
+@import url("./blocks/AboutUs.css");
+@import url("./blocks/SearchForm.css");
+
+

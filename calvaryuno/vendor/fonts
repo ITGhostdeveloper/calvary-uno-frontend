@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Ubuntu-bold";
+  src: url(../public/fonts/Ubuntu-Bold.ttf) format("ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Ubuntu-light";
+  src: url(../public/fonts/Ubuntu-Light.ttf) format("ttf");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Lora-regular";
+  src: url(../public/fonts/Lora-Regular.ttf) format("ttf");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Lora-medium";
+  src: url(../public/fonts/Lora-Medium.ttf) format("ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Archivo-regular";
+  src: url(../public/fonts/Archivo-Regular.ttf) format("ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Archivo-bold";
+  src: url(../public/fonts/Archivo_ExtraCondensed-ExtraBold.ttf) format("ttf");
+  font-weight: 700;
+}
