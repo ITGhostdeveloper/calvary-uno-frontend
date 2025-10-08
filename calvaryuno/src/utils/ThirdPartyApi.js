@@ -6,10 +6,14 @@ export async function searchVerses(query) {
     const response = await fetch(
       `${API_BASE}/search?query=${encodeURIComponent(query)}`
     );
-    if (!response.ok) { /* manejo de error */ }
+
+    if (!response.ok) {
+      throw new Error(`Error en la respuesta del servidor: ${response.status}`);
+    }
+
     const data = await response.json();
-    console.log(data)
-    return data; 
+    console.log(data);
+    return data;
   } catch (error) {
     console.error("Error al buscar versículos:", error);
     return [];
@@ -19,10 +23,12 @@ export async function searchVerses(query) {
 // Obtener un pasaje específico
 export async function getPassage(passageId) {
   try {
-    const response = await fetch(
-      `${API_BASE}/passage/${passageId}`
-    );
-    if (!response.ok) { /* manejo de error */ }
+    const response = await fetch(`${API_BASE}/passage/${passageId}`);
+
+    if (!response.ok) {
+      throw new Error(`Error al obtener pasaje: ${response.status}`);
+    }
+
     const data = await response.json();
     return data;
   } catch (error) {
@@ -30,6 +36,3 @@ export async function getPassage(passageId) {
     return null;
   }
 }
-
-
-
