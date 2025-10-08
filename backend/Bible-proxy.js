@@ -1,15 +1,15 @@
-// bible-proxy.js
+
 const express = require("express");
 const cors = require("cors");
 
 const app = express();
 const PORT = 4000;
 
-// Tu API key privada (¡no la subas a GitHub!)
+
 const API_KEY = "tu_api_key_aqui";
 const API_BASE = "https://api.scripture.api.bible/v1";
 
-app.use(cors()); // Permite peticiones desde tu frontend
+app.use(cors()); 
 
 // Endpoint para buscar versículos
 app.get("/api/search", async (req, res) => {
@@ -40,7 +40,6 @@ app.get("/api/passage/:id", async (req, res) => {
   const { id } = req.params;
   try {
     const response = await fetch(
-      // Correcto:
       `${API_BASE}/passages/${id}?bibleId=de4e12af7f28f599-02`,
       {
         headers: {
