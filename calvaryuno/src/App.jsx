@@ -8,6 +8,7 @@ import Register from "./components/Register/Register";
 import Login from "./components/Login/Login";
 import { UserProvider } from "./components/Context/UserContext";
 import SearchForm from "./components/SearchForm/SearchForm";
+import Preloader from "./components/Preloader/Preloader";
 
 
 function App() {
@@ -22,7 +23,7 @@ function App() {
   }, []);
 
   if (loading) {
-    return <div className="circle-preloader"></div>;
+    return <Preloader />;
   }
 
    return (

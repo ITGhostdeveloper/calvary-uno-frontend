@@ -53,13 +53,14 @@
   padding: 10px;
   display: inline-block;
   transition: color 0.3s ease;
+  cursor: pointer;
 }
 
 .header_nav_list li a::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: 5px; 
+  bottom: 5px;
   height: 2px;
   width: 0%;
   background-color: #f26419;
@@ -72,6 +73,16 @@
 
 .header_nav_list li a:hover::after {
   width: 100%;
+}
+
+.header_nav_bible {
+  color: #000; /* color normal del link */
+  font-weight: normal;
+}
+
+.header_nav_bible:hover {
+  color: #f26419; /* color al hacer hover */
+  font-weight: bold;
 }
 
 .header_button {

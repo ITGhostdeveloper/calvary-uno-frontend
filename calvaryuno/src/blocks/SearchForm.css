@@ -63,3 +63,11 @@
   color: #f26419;
   font-size: 1.1rem;
 }
+
+.search__verse-text {
+  margin: 0;
+  color: #333;
+  line-height: 1.5;
+  font-family: "Archivo-regular", sans-serif;
+  height: auto;
+}

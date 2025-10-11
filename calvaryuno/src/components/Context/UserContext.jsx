@@ -1,25 +1,32 @@
 import { createContext, useContext, useState, useEffect } from "react";
+import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
 
 const UserContext = createContext();
 
 export function UserProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
+  const auth = getAuth();
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("currentUser"));
-    setCurrentUser(user);
-  }, []);
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setCurrentUser(user);
+    });
+
+    // Limpieza al desmontar
+    return unsubscribe;
+  }, [auth]);
 
   const login = (user) => {
-    localStorage.setItem("currentUser", JSON.stringify(user));
     setCurrentUser(user);
   };
 
-  const logout = () => {
-    localStorage.removeItem("currentUser");
-    localStorage.removeItem("userEmail");
-    localStorage.removeItem("userName");
-    setCurrentUser(null);
+  const logout = async () => {
+    try {
+      await signOut(auth); //  Firebase
+      setCurrentUser(null);
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+    }
   };
 
   return (

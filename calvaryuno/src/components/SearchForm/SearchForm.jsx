@@ -13,6 +13,15 @@ function SearchForm() {
     setResults(Array.isArray(verses) ? verses : []);
   };
 
+  const handleInputChange = (e) => {
+    const value = e.target.value;
+    setQuery(value);
+
+    if (value.trim() === "") {
+      setResults([]);
+    }
+  };
+
   return (
     <div className="search">
       <h2 className="search__title">Busca un versículo</h2>
@@ -22,7 +31,7 @@ function SearchForm() {
           className="search__input"
           placeholder="Ejemplo: Juan 3:16 o amor"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={handleInputChange}
         />
         <button type="submit" className="search__button">
           Buscar
@@ -34,7 +43,7 @@ function SearchForm() {
           results.map((verse, index) => (
             <div key={index} className="search__verse">
               <h3>{verse.reference}</h3>
-              <p>{verse.content}</p>
+              <p className="search__verse-text">{verse.text}</p>
             </div>
           ))
         ) : (

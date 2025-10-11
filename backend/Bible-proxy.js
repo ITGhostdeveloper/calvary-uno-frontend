@@ -1,56 +1,121 @@
-
 const express = require("express");
 const cors = require("cors");
 
 const app = express();
 const PORT = 4000;
 
-
-const API_KEY = "tu_api_key_aqui";
+const API_KEY = "c8cc31c1ca16d38384af0330bbe348dc";
 const API_BASE = "https://api.scripture.api.bible/v1";
 
-app.use(cors()); 
+app.use(cors());
 
 // Endpoint para buscar versículos
 app.get("/api/search", async (req, res) => {
   const { query } = req.query;
+  if (!query) {
+    return res.status(400).json({ error: "Query parameter is required" });
+  }
+
+  let formattedQuery = query.trim();
+
+  formattedQuery = formattedQuery.replace(/\s+/g, " ");
+
+  formattedQuery = formattedQuery.replace(/\.\s+/g, " ");
+
   try {
-    const response = await fetch(
-      // Correcto:
-      `${API_BASE}/search?query=${encodeURIComponent(
-        query
-      )}&bibleId=de4e12af7f28f599-02`,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          "api-key": API_KEY,
-        },
+    const bibleId = "592420522e16049f-01"; // Spanish Reina-Valera 1960
+    const apiUrl = `${API_BASE}/bibles/${bibleId}/search?query=${encodeURIComponent(
+      formattedQuery
+    )}`;
+
+    const response = await fetch(apiUrl, {
+      headers: {
+        "Content-Type": "application/json",
+        "api-key": API_KEY,
+      },
+    });
+
+    const responseText = await response.text();
+
+    if (!response.ok) {
+      console.error("Bible API returned error status:", response.status);
+      console.error("Error response body:", responseText);
+
+      let errorMessage = "Error from Bible API";
+      try {
+        const errorData = JSON.parse(responseText);
+        if (errorData.message) {
+          errorMessage = errorData.message;
+        }
+      } catch (e) {}
+
+      if (response.status === 400) {
+        return res.status(400).json({
+          error:
+            "Busqueda invalida. Intenta con palabras clave como 'amor', 'fe', o referencias como 'Juan 3:16'",
+          details: errorMessage,
+        });
       }
-    );
-    const data = await response.json();
-    res.json(data.data);
+
+      return res.status(response.status).json({
+        error: errorMessage,
+        status: response.status,
+      });
+    }
+
+    let data;
+    try {
+      data = JSON.parse(responseText);
+    } catch (parseError) {
+      console.error("Failed to parse JSON:", parseError.message);
+      console.error("Raw text was:", responseText);
+      return res.status(500).json({ error: "Invalid JSON from Bible API" });
+    }
+
+    const verses = data.data?.verses || [];
+
+    res.json(verses);
   } catch (error) {
-    console.error("Error en /api/search:", error);
-    res.status(500).json({ error: "Error al buscar versículos" });
+    console.error("Unexpected error in /api/search:", error);
+    console.error("Error stack:", error.stack);
+    res
+      .status(500)
+      .json({ error: "Error al buscar versi­culos", details: error.message });
   }
 });
 
-// Endpoint para obtener un pasaje específico
+// Endpoint para obtener un pasaje por ID
 app.get("/api/passage/:id", async (req, res) => {
   const { id } = req.params;
+
+  if (!id) {
+    return res.status(400).json({ error: "Passage ID is required" });
+  }
+
   try {
-    const response = await fetch(
-      `${API_BASE}/passages/${id}?bibleId=de4e12af7f28f599-02`,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          "api-key": API_KEY,
-        },
-      }
-    );
+    const bibleId = "592420522e16049f-01"; // Spanish Reina-Valera 1960
+    const apiUrl = `${API_BASE}/bibles/${bibleId}/passages/${id}`;
+
+    const response = await fetch(apiUrl, {
+      headers: {
+        "Content-Type": "application/json",
+        "api-key": API_KEY,
+      },
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Bible API error:", response.status, errorText);
+      return res.status(response.status).json({
+        error: "Error from Bible API",
+        status: response.status,
+      });
+    }
+
     const data = await response.json();
-    res.json(data.data);
+    res.json(data.data || null);
   } catch (error) {
+    console.error("Error en /api/passage:", error);
     res.status(500).json({ error: "Error al obtener pasaje" });
   }
 });
