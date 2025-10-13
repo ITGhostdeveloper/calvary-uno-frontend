@@ -37,7 +37,33 @@
 
 .button_group {
   display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin: 32px 50px 100px 50px;
+  justify-content: center; /* centra los botones horizontalmente */
+  align-items: center;     /* asegura que estén alineados verticalmente */
+  gap: 16px;               /* espacio entre los botones */
+  margin: 32px auto 100px auto; /* centrar el contenedor horizontalmente */
+  padding: 0;              /* elimina cualquier padding que desplace */
+}
+
+
+@media (max-width: 885px) {
+  .button {
+    max-width: 200px;
+    height: 48px;
+    padding: 8px 10px;
+  }
+
+  .button_text {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .button_icon {
+    font-size: 22px;
+  }
+
+   .button_group {
+    flex-direction: column; /* apila los botones verticalmente */
+    gap: 12px;
+    margin: 20px auto 50px auto; /* centrado vertical y horizontal */
+  }
 }

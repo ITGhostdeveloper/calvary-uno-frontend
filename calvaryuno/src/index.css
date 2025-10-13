@@ -5,7 +5,8 @@
 @import url("./blocks/SubTitle.css");
 @import url("./blocks/Title.css");
 @import url("./blocks/SectionTitle.css");
-@import url("./blocks/ServicesCard.css");
+@import url("./blocks/Services.css");
+@import url("./blocks/Cards.css");
 @import url("./blocks/Events.css");
 @import url("./blocks/Footer.css");
 @import url("./blocks/NavLink.css");
@@ -16,5 +17,6 @@
 @import url("./blocks/Popup.css");
 @import url("./blocks/AboutUs.css");
 @import url("./blocks/SearchForm.css");
+@import url("./blocks/Location.css");
 
 

@@ -4,7 +4,6 @@
   padding: 1rem 1rem;
   background-color: #1a202cff;
   width: 100%;
-  
 }
 
 .footer_content {
@@ -169,4 +168,86 @@
   font-family: "Archivo-regular", sans-serif;
   font-size: 0.9rem;
   text-align: center;
+}
+
+@media (max-width: 830px) {
+  .footer_content {
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+  }
+
+  .footer_content__logo {
+    margin: 10px auto;
+  }
+
+  .footer_content__logo-title {
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 10px auto;
+  }
+
+  .footer_content__links {
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+  }
+
+  .footer_content__section {
+    align-items: center; /* centra los items hijos */
+    text-align: center; /* centra el texto */
+    margin-bottom: 20px; /* espacio entre secciones */
+  }
+
+  .footer_content__section-title {
+    font-size: 1.3rem;
+  }
+
+  .footer_content__links-item a {
+    font-size: 0.9rem;
+  }
+
+  .footer_content__links-list {
+    align-items: center; /* centra los links verticalmente */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer_content__links-item {
+    justify-content: center; /* centra cada link horizontalmente */
+  }
+
+  .footer_content__bottom {
+    padding: 10px 20px;
+  }
+
+  .footer_content__bottom-wrapper {
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer_content__logo img {
+    max-width: 35px;
+  }
+
+  .footer_content__logo-title {
+    font-size: 1.3rem;
+  }
+
+  .footer_content__links-item a {
+    font-size: 0.85rem;
+  }
+
+  .footer_content__section-title {
+    font-size: 1.1rem;
+  }
+
+  .footer_content__bottom-wrapper {
+    gap: 8px;
+  }
 }

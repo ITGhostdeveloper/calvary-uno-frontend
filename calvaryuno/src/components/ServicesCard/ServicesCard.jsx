@@ -15,13 +15,13 @@ function ServicesCard({
 }) {
   return (
     <Card>
-      <div className="services_card__logo">{logo}</div>
+      <div className="card__logo">{logo}</div>
       <CardTitle>{title}</CardTitle>
-      <p className="services_card__time">{time}</p>
-      <p className="services_card__description">{description}</p>
-      <p className="services_card__address">{address}</p>
-      <p className="services_card__phone">{phoneNumber}</p>
-      <p className="services_card__email">{email}</p>
+      <p className="card__time">{time}</p>
+      <p className="card__description">{description}</p>
+      <p className="card__address">{address}</p>
+      <p className="card__phone">{phoneNumber}</p>
+      <p className="card__email">{email}</p>
       {showNavLink && <NavLink />}
     </Card>
   );

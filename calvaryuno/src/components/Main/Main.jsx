@@ -151,10 +151,10 @@ function Main() {
             logo={<LuMapPin size={40} />}
             title="Nuestra Ubicación"
             time="Domingos a las 2:30 PM"
-            description="Estamos ubicados en la hermosa ciudad de Cambridge, justo en Hespeler Rd, un lugar accesible y pensado para ti y tu familia. ¡Será un placer recibirte y compartir juntos momentos especiales!"
+            description="Estamos ubicados en la ciudad de Cambridge. ¡Será un placer recibirte y compartir juntos momentos especiales!"
             address="127 Hespeler Rd, Cambridge, ON N1R 3G9"
             phoneNumber="(519) 123-4567"
-            email="calvaryenespañol@ministries.com"
+            email="calvaryespañol@ministries.com"
           />
           <div className="location__map">
             <iframe

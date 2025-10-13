@@ -6,9 +6,11 @@ import Button from "../Button/Button";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { loginUser } from "../../utils/AuthApi";
+import { useUser } from "../Context/UserContext";
 
 function Login() {
   const navigate = useNavigate();
+  const { login } = useUser();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [showModal, setShowModal] = useState(false);
@@ -29,14 +31,19 @@ function Login() {
       setUserName(user.name);
       setShowModal(true);
 
-      // Guardar datos de sesión
-      localStorage.setItem("currentUser", JSON.stringify(user));
+      login(user);
 
-      setTimeout(() => {
-        setShowModal(false);
-        setLoading(false);
-        navigate("/bible");
-      }, 2000);
+      if (user.token) {
+        const expireTime = Date.now() + 3600 * 1000; // 1 hora
+        sessionStorage.setItem(
+          "authToken",
+          JSON.stringify({ token: user.token, expireTime })
+        );
+      }
+
+      setShowModal(false);
+      setLoading(false);
+      navigate("/bible");
     } catch (err) {
       setError("Usuario o contraseña incorrectos");
       console.error(err);

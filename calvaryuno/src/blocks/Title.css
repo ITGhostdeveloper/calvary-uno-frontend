@@ -25,3 +25,16 @@
   margin-top: 0;
   font-family: "Archivo", sans-serif;
 }
+
+@media (max-width: 885px) {
+  .title {
+    font-size: 50px;
+    line-height: 1;
+  }
+
+  .title_span {
+    font-size: 20px;
+    line-height: 1.5;
+    max-width: 90%;
+  }
+}

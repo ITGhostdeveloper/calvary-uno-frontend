@@ -40,3 +40,26 @@
   flex-wrap: wrap;
   margin-top: 1rem;
 }
+
+@media (max-width: 650px) {
+  .events {
+    height: auto; 
+    padding-bottom: 20px; 
+  }
+
+  .event-cards {
+    flex-direction: column; 
+    gap: 1rem; 
+    margin-top: 20px;
+    align-items: center; 
+  }
+
+  .events-overlay {
+    padding: 20px 15px;
+  }
+
+  .events-video {
+    height: 100%;
+    opacity: 0.5; 
+  }
+}
