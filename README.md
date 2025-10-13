@@ -7,7 +7,6 @@ CalvaryUno es una aplicación web diseñada para iglesias que facilita mantener 
 
 - Node.js
 - Express.js
-- JWT (jsonwebtoken)
 - dotenv
 - CORS
 - ESLint
