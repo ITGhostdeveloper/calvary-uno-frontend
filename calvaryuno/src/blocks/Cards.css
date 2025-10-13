@@ -1,0 +1,115 @@
+.card__logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px auto;
+  border-radius: 50%;
+  background-color: #f26419ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card__time {
+  font-size: 1rem;
+  color: #f26419ff;
+  margin-bottom: 10px;
+  font-family: "archivo-regular", sans-serif;
+}
+
+.card__description {
+  font-size: 0.9rem;
+  color: #4e4e4e;
+  line-height: 1.5;
+  font-family: "Ubuntu-light", sans-serif;
+}
+
+.card__address {
+  font-size: 1rem;
+  color: #f26419ff;
+  margin-top: 10px;
+  font-family: "archivo-regular", sans-serif;
+}
+
+.card__phone {
+  font-size: 0.9rem;
+  color: #070101;
+  line-height: 1.5;
+  font-family: "Ubuntu-light", sans-serif;
+}
+
+.card__email {
+  font-size: 0.9rem;
+  color: #070101;
+  line-height: 1.5;
+  font-family: "Ubuntu-light", sans-serif;
+}
+
+.card__logo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 25px;
+  gap: 25px;
+  text-align: center;
+  width: 250px;
+  margin: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.card__title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+  font-family: "Archivo-regular", sans-serif;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 5px 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 615px) {
+  .card {
+    width: 200px; /* más estrecha */
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .card__logo {
+    width: 50px;
+    height: 50px;
+    font-size: 25px;
+    margin-bottom: 12px;
+  }
+
+  .card__title {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .card__time,
+  .card__address {
+    font-size: 0.9rem;
+  }
+
+  .card__description,
+  .card__phone,
+  .card__email {
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+}
