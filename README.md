@@ -7,6 +7,7 @@ CalvaryUno es una aplicación web diseñada para iglesias que facilita mantener 
 
 - Node.js
 - Express.js
+- Express-validator 
 - dotenv
 - CORS
 - ESLint
@@ -14,10 +15,14 @@ CalvaryUno es una aplicación web diseñada para iglesias que facilita mantener 
 ### 🔜 Frontend
 
 - React
+- React-icons 
 - Vite
 - React Router DOM
 - HTML5
 - CSS + Normalize.css
+- Firebase 
+- API.bible
+
 
 
 ### ⚙️ Herramientas
